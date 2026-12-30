@@ -14,9 +14,14 @@ VibeCane is a lightweight, edge-AI pipeline for a smart walking stick that liste
 
 * **Pure-C Embedded Deployment:** Automatically exports the winning Random Forest model as nested `if-else` conditionals in a standalone C header (`best_model_data.h`) ready for ESP32-S3 firmware.
 
-## Target Terrain Classes
+## Dataset Collection & Target Terrain Classes
 
-The dataset was collected using a **quadripod walking stick** equipped with a **Seeed Studio XIAO ESP32-S3** and manually labeled across 5 original classes (`corridor`, `lab`, `concrete`, `ramp_up`, `ramp_down`).
+
+https://github.com/user-attachments/assets/18a8b7af-820b-493c-824b-766a9f5674bc
+
+
+
+The dataset was collected using a **quadripod walking stick** (as shown in the attached video) equipped with a **Seeed Studio XIAO ESP32-S3** and manually labeled across 5 original classes (`corridor`, `lab`, `concrete`, `ramp_up`, `ramp_down`).
 
 It contains **24,735 raw rows**. With `merge_ramps = True`, ramp directions are combined into 4 target classes:
 
