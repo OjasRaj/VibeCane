@@ -16,7 +16,9 @@ VibeCane is a lightweight, edge-AI pipeline for a smart walking stick that liste
 
 ## Target Terrain Classes
 
-The dataset contains **24,735 raw rows** across 5 original labels (`corridor`, `lab`, `concrete`, `ramp_up`, `ramp_down`). With `merge_ramps = True`, ramp directions are combined into 4 target classes:
+The dataset was collected using a **quadripod walking stick** equipped with a **Seeed Studio XIAO ESP32-S3** and manually labeled across 5 original classes (`corridor`, `lab`, `concrete`, `ramp_up`, `ramp_down`).
+
+It contains **24,735 raw rows**. With `merge_ramps = True`, ramp directions are combined into 4 target classes:
 
 | Class ID | Label | Description / Raw Samples | 
 | ----- | ----- | ----- | 
@@ -64,6 +66,7 @@ The notebook automatically compares both models and exports the superior **DPNet
 ├── SoundML.ipynb          # End-to-end training, evaluation, and C exporter notebook
 ├── best_model_data.h      # Generated pure-C Random Forest header for ESP32-S3
 └── README.md              # Project documentation
+
 ```
 
 ## Getting Started
@@ -76,6 +79,7 @@ The notebook automatically compares both models and exports the superior **DPNet
 
   ```
   pip install numpy pandas matplotlib seaborn scikit-learn librosa
+  
   ```
 
 ### Running the Pipeline
@@ -93,7 +97,7 @@ The notebook automatically compares both models and exports the superior **DPNet
 
 The exporter generates a dependency-free header file with `#define` indices for all features and a single inference entry point:
 
-```c
+```
 #include "best_model_data.h"
 
 // Populate float array matching the FEAT_* indices in best_model_data.h
@@ -101,6 +105,7 @@ float features[NUM_FEATURES];
 
 // Returns class ID: 0 = concrete, 1 = corridor, 2 = lab, 3 = ramp
 int predicted_class = predict_terrain(features);
+
 ```
 
 ## Configuration Reference
